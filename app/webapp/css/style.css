@@ -1,0 +1,430 @@
+/* Corporate-elite tile styling */
+.home-tiles {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 1rem;
+}
+
+.home-tiles .sapMGT {
+	width: 220px;
+	/* Use auto height so header/subheader wrapping doesn't overflow */
+	min-height: 160px;
+	height: auto;
+	border-radius: 16px;
+	background: linear-gradient(135deg, #111827, #1f2937);
+	box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+	color: #e5e7eb;
+	position: relative;
+	transition: transform 140ms ease, box-shadow 140ms ease;
+	padding-top: 4px; /* slight breathing space if header wraps */
+}
+
+.home-tiles .sapMGT:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 14px 32px rgba(0,0,0,0.22);
+}
+
+/* Accent borders per tile via data- attribute or extra classes if needed */
+.home-tiles .sapMGT::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	padding: 1px;
+	background: linear-gradient(120deg, #34d399, #60a5fa 40%, #a78bfa 70%, #f472b6);
+	-webkit-mask: 
+		linear-gradient(#000 0 0) content-box, 
+		linear-gradient(#000 0 0);
+	-webkit-mask-composite: xor;
+	mask: 
+		linear-gradient(#000 0 0) content-box, 
+		linear-gradient(#000 0 0);
+	mask-composite: exclude;
+	mask-composite: exclude;
+}
+
+.home-tiles .sapMGT .sapMTileCntFtrTxt, 
+.home-tiles .sapMGT .sapMTileCntHdrTxt {
+	color: #e5e7eb;
+}
+
+.home-tiles .sapMGT .sapMTileCntHdrTxt {
+	font-weight: 700;
+	letter-spacing: 0.2px;
+}
+
+.home-tiles .sapMGT .sapMTileCntFtrTxt {
+	opacity: 0.85;
+}
+
+/* (Removed broad wrapping rules; now handled only via .tileWrap to avoid global side-effects) */
+
+/* Center icon & text content visually */
+.home-tiles .sapMGT .sapMTileCnt {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+}
+
+.home-tiles .sapMGT .sapMText,
+.home-tiles .sapMGT .sapUiIcon {
+	text-align: center;
+}
+
+.home-tiles .sapUiIcon {
+	color: #d1fae5; /* soft mint */
+}
+
+/* Four across on wide screens */
+@media (min-width: 1200px) {
+	.home-tiles .sapMGT { width: 240px; }
+}
+
+/* Respect compact/cozy paddings but adjust inner spacing slightly */
+.home-tiles .sapMGT .sapMTileCntContent {
+	margin-top: 4px;
+}
+
+/* Tedarikçi Listesi Tasarımı */
+.supplierListItem {
+	background: linear-gradient(135deg, #111827, #1f2937);
+	border: 1px solid #374151;
+	border-radius: 8px;
+	margin-bottom: 8px;
+	transition: all 0.2s ease;
+	box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+	padding: 12px 0;
+}
+
+.supplierListItem:hover {
+	box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+	border-color: #60a5fa;
+	transform: translateY(-2px);
+}
+
+.supplierLeftSection {
+	flex: 1;
+	min-width: 0;
+	margin-right: 24px;
+}
+
+.supplierIcon {
+	flex-shrink: 0;
+}
+
+.supplierInfo {
+	flex: 1;
+	min-width: 0;
+}
+
+.supplierName {
+	font-size: 1.1rem;
+	font-weight: 700;
+	color: #f3f4f6;
+	line-height: 1.2;
+	margin: 0 0 4px 0;
+}
+
+.supplierAddress {
+	font-size: 0.85rem;
+	color: #d1d5db;
+	opacity: 0.8;
+	line-height: 1.2;
+	margin: 0;
+}
+
+.supplierPhone {
+	font-size: 0.95rem;
+	font-weight: 600;
+	color: #34d399;
+	/* Shift slightly left and allow more space for longer (e.g. +49 ...) numbers */
+	text-align: left;
+	flex-shrink: 0;
+	align-self: center;
+	padding-right: 4px; /* was 16px */
+	margin-right: 0; /* remove extra gap on the right */
+	max-width: 200px; /* increase visibility */
+	white-space: nowrap; /* keep on one line; remove if wrapping preferred */
+	overflow: visible; /* ensure not clipped */
+}
+
+/* Responsive tasarım */
+@media (max-width: 768px) {
+	.supplierListItem .sapUiHBox {
+		flex-direction: column;
+		align-items: flex-start !important;
+	}
+	
+	.supplierPhone {
+		text-align: left;
+		margin-top: 8px;
+		padding-right: 0;
+		margin-right: 0;
+		max-width: none;
+	}
+	
+	.supplierLeftSection {
+		width: 100%;
+		margin-right: 0;
+	}
+}
+
+/* Ürün Listesi Tasarımı */
+.productListItem {
+	background: linear-gradient(135deg, #111827, #1f2937);
+	border: 1px solid #374151;
+	border-radius: 8px;
+	margin-bottom: 8px;
+	transition: all 0.2s ease;
+	box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+	padding: 12px 0;
+}
+
+.productListItem:hover {
+	box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+	border-color: #60a5fa;
+	transform: translateY(-2px);
+}
+
+.productLeftSection {
+	flex: 1;
+	min-width: 0;
+	margin-right: 24px;
+}
+
+.productIcon {
+	flex-shrink: 0;
+}
+
+.productInfo {
+	flex: 1;
+	min-width: 0;
+}
+
+.productName {
+	font-size: 1.1rem;
+	font-weight: 700;
+	color: #f3f4f6;
+	line-height: 1.2;
+	margin: 0 0 4px 0;
+}
+
+.productDescription {
+	font-size: 0.85rem;
+	color: #d1d5db;
+	opacity: 0.8;
+	line-height: 1.2;
+	margin: 0;
+}
+
+.productRightSection {
+	text-align: right;
+	flex-shrink: 0;
+	align-self: center;
+	padding-right: 48px;
+	margin-right: 8px;
+	min-width: 140px;
+}
+
+.productPrice {
+	font-size: 0.95rem;
+	font-weight: 600;
+	color: #34d399;
+}
+
+.productSeparator {
+	font-size: 1rem;
+	color: #6b7280;
+	margin: 0 8px;
+}
+
+.productStock {
+	font-size: 0.9rem;
+	font-weight: 600;
+	color: #60a5fa;
+}
+
+.productStockUnit {
+	font-size: 0.8rem;
+	color: #9ca3af;
+	margin-left: 2px;
+}
+
+/* Responsive tasarım - Ürün listesi */
+@media (max-width: 768px) {
+	.productListItem .sapUiHBox {
+		flex-direction: column;
+		align-items: flex-start !important;
+	}
+	
+	.productRightSection {
+		text-align: left;
+		margin-top: 8px;
+		padding-right: 0;
+		margin-right: 0;
+	}
+	
+	.productLeftSection {
+		width: 100%;
+		margin-right: 0;
+	}
+}
+
+/* Supplier Products Section */
+.supplierProductsPanel {
+	border: 1px solid #374151;
+	border-radius: 8px;
+	box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+	background: transparent;
+}
+
+.supplierProductsPanel .sapMPanelHdr {
+	background: transparent;
+	border-radius: 8px 8px 0 0;
+	font-weight: 600;
+	color: #f3f4f6;
+}
+
+.supplierProductsPanel .sapMPanelContent {
+	background: transparent;
+	padding: 0;
+}
+
+.supplierProductsList {
+	margin: 0;
+	background: transparent;
+}
+
+.supplierProductItem {
+	background: linear-gradient(135deg, #111827, #1f2937);
+	border: 1px solid #374151;
+	border-radius: 8px;
+	margin: 4px 8px;
+	transition: all 0.2s ease;
+	box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.supplierProductItem:hover {
+	box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+	border-color: #60a5fa;
+	transform: translateY(-2px);
+}
+
+.supplierProductItem:last-child {
+	border-bottom: none;
+}
+
+/* (Removed duplicate generic productLeftSection/productInfo definitions; earlier definitions kept) */
+
+.supplierProductItem .productName {
+	font-weight: 600;
+	font-size: 0.95rem;
+	color: #f3f4f6;
+	margin-bottom: 2px;
+}
+
+.supplierProductItem .productCategory {
+	font-size: 0.85rem;
+	color: #d1d5db;
+	font-style: italic;
+}
+
+.productRightSection {
+	flex-shrink: 0;
+	min-width: fit-content;
+}
+
+.supplierProductItem .productPrice {
+	font-weight: 700;
+	font-size: 1rem;
+	color: #34d399;
+	text-align: right;
+}
+
+.supplierProductItem .productStock {
+	font-size: 0.8rem;
+	color: #9ca3af;
+	text-align: right;
+	margin-top: 2px;
+}
+
+.productIcon {
+	flex-shrink: 0;
+}
+
+/* Responsive design for supplier products */
+@media (max-width: 600px) {
+	.supplierProductItem .sapUiHBox {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 8px;
+	}
+	
+	.productRightSection {
+		width: 100%;
+	}
+	
+	.productRightSection .sapUiVBox {
+		align-items: flex-start !important;
+	}
+	
+	.productPrice, .productStock {
+		text-align: left;
+	}
+}
+
+/* (Reverted) previously added listHeaderBar alignment and height rules removed */
+
+/* Compact edit dialogs */
+.compactEditDialog.sapMDialog {
+	max-width: 540px; /* safety cap */
+}
+.productEditDialog.sapMDialog { max-width: 500px; }
+.supplierEditDialog.sapMDialog { max-width: 560px; }
+
+/* Center form inputs vertically with balanced spacing */
+.compactEditDialog .sapUiFormResGrid>div { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+.compactEditDialog .sapUiFormResGridLabel { text-align: right; }
+.compactEditDialog .sapMInputBase, 
+.compactEditDialog textarea.sapMTextAreaInner, 
+.compactEditDialog .sapMSelectList, 
+.compactEditDialog .sapMSlt { width: 100%; }
+
+/* Slightly tighter header/footer paddings */
+.compactEditDialog .sapMDialogTitle { padding: 0.5rem 1rem; }
+.compactEditDialog .sapMDialogButtons { padding: 0.5rem 1rem 0.75rem; }
+
+/* Force wrapping for tiles with tileWrap class (highest specificity & important) */
+.tileWrap.sapMGT, .home-tiles .tileWrap.sapMGT {
+	height: auto !important;
+	min-height: 150px;
+}
+.tileWrap.sapMGT .sapMGTHeader, 
+.tileWrap.sapMGT .sapMGTSubHdr, 
+.tileWrap.sapMGT .sapMGTHeaderTxt, 
+.tileWrap.sapMGT .sapMGTSubHdrTxt,
+.tileWrap.sapMGT .sapMTileCntHdrTxt,
+.tileWrap.sapMGT .sapMTileCntFtrTxt,
+.tileWrap.sapMGT .sapMGTHeaderTxt span,
+.tileWrap.sapMGT .sapMGTSubHdrTxt span {
+	white-space: normal !important;
+	overflow: visible !important;
+	text-overflow: clip !important;
+	display: block !important;
+	max-height: none !important;
+}
+
+/* Remove any line clamp / max lines styles if framework applies */
+.tileWrap.sapMGT .sapMGTSubHdrTxt {
+	-webkit-line-clamp: unset !important;
+	line-clamp: unset !important;
+	display: block !important;
+}
+
+/* Optional: allow 3 lines gracefully before pushing icon down */
+.tileWrap.sapMGT .sapMGTSubHdrTxt { line-height: 1.1rem; font-size: 0.80rem; }
+
+

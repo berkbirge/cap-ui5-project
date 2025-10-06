@@ -1,0 +1,90 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:flex="sap.f" xmlns:f="sap.ui.layout.form">
+    <flex:FlexibleColumnLayout id="suppliersFlexLayout">
+        <flex:beginColumnPages>
+            <Page id="suppliersPage" title="{i18n>nav.suppliers}" class="sapUiResponsiveContentPadding" showNavButton="true" navButtonPress="onFormNavBack">
+                <headerContent>
+                    <HBox class="sapUiMediumMargin">
+                        <SearchField id="supplierSearchField" width="300px" placeholder="{i18n>supplier.search.placeholder}" search="onSupplierSearch" liveChange="onSupplierSearch" class="sapUiSmallMarginEnd"/>
+                        <HBox class="sortBox sapUiSmallMarginBeginEnd">
+                            <Select id="supplierSortSelect" width="140px" selectedKey="name" forceSelection="true">
+                                <core:Item key="name" text="{i18n>supplier.name}" />
+                                <core:Item key="address" text="{i18n>supplier.address}" />
+                                <core:Item key="tel" text="{i18n>supplier.tel}" />
+                            </Select>
+                            <Button id="supplierSortButton" icon="sap-icon://sort" type="Transparent" tooltip="{i18n>common.sort}" press="onSupplierSort" class="sortTrigger"/>
+                        </HBox>
+                    </HBox>
+                </headerContent>
+                <content>
+                    <List id="supplierList" items="{/Suppliers}" mode="Delete" delete="onDeleteSupplier" itemPress="onSupplierPress" growing="true" growingThreshold="20">
+                        <items>
+                            <CustomListItem type="Active" class="supplierListItem">
+                                <HBox class="sapUiSmallMarginTopBottom sapUiMediumMarginBeginEnd" alignItems="Center" justifyContent="SpaceBetween" width="100%">
+                                    <HBox alignItems="Center" class="supplierLeftSection" wrap="NoWrap" width="60%">
+                                        <core:Icon src="sap-icon://employee" size="1.5rem" class="sapUiSmallMarginEnd supplierIcon" color="#007ACC"/>
+                                        <VBox class="supplierInfo" width="100%">
+                                            <Text text="{name}" class="supplierName"/>
+                                            <Text text="{address}" class="supplierAddress"/>
+                                        </VBox>
+                                    </HBox>
+                                    <VBox alignItems="End" class="sapUiMediumMarginEnd" width="35%" justifyContent="Center">
+                                        <Text text="{parts: ['tel'], formatter: '.formatPhoneNumber'}" class="supplierPhone" textAlign="End" width="100%"/>
+                                    </VBox>
+                                </HBox>
+                            </CustomListItem>
+                        </items>
+                    </List>
+                </content>
+            </Page>
+        </flex:beginColumnPages>
+        <flex:midColumnPages>
+            <Page id="supplierDetailPage" title="{i18n>supplier.detail.title}" showNavButton="true" navButtonPress="onCloseSupplierDetail">
+                <headerContent>
+                    <Button id="supplierDialogEditButton" text="{i18n>common.edit}" icon="sap-icon://edit" press="onOpenSupplierEditDialog" type="Emphasized" />
+                </headerContent>
+                <content>
+                    <VBox class="sapUiMediumMargin"><f:SimpleForm id="supplierDetailForm" editable="false" layout="ResponsiveGridLayout" labelSpanXL="3" labelSpanL="3" labelSpanM="3" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="4" emptySpanL="4" emptySpanM="4" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false">
+                        <f:content>
+                            <Label text="{i18n>supplier.name}"/>
+                            <Text text="{name}"/>
+                            <Label text="{i18n>supplier.description}"/>
+                            <Text text="{description}"/>
+                            <Label text="{i18n>supplier.address}"/>
+                            <Text text="{address}"/>
+                            <Label text="{i18n>supplier.email}"/>
+                            <Text text="{email}"/>
+                            <Label text="{i18n>supplier.tel}"/>
+                            <Text text="{parts: ['tel'], formatter: '.formatPhoneNumber'}"/>
+                        </f:content>
+                    </f:SimpleForm><VBox class="sapUiMediumMarginTop">
+                        <Panel headerText="{i18n>supplier.products.panel}" class="supplierProductsPanel" expandable="true" expanded="true">
+                            <content>
+                                <List id="supplierProductsList" items="{/Products}" noDataText="{i18n>supplier.products.noData}" class="supplierProductsList">
+                                    <items>
+                                        <CustomListItem class="supplierProductItem">
+                                            <HBox class="sapUiSmallMarginTopBottom sapUiMediumMarginBeginEnd" alignItems="Center" justifyContent="SpaceBetween" width="100%">
+                                                <HBox alignItems="Center" class="productLeftSection" wrap="NoWrap">
+                                                    <core:Icon src="sap-icon://product" size="1.2rem" class="sapUiSmallMarginEnd productIcon" color="#1f7b44"/>
+                                                    <VBox class="productInfo">
+                                                        <Text text="{name}" class="productName"/>
+                                                        <Text text="{category}" class="productCategory"/>
+                                                    </VBox>
+                                                </HBox>
+                                                <HBox alignItems="Center" class="productRightSection">
+                                                    <VBox class="sapUiSmallMarginEnd" alignItems="End">
+                                                        <ObjectNumber number="{price}" unit="{i18n>unit.currency.eur}" class="productPrice"/>
+                                                        <Text text="{i18n>product.stock}: {stock}" class="productStock"/>
+                                                    </VBox>
+                                                </HBox>
+                                            </HBox>
+                                        </CustomListItem>
+                                    </items>
+                                </List>
+                            </content>
+                        </Panel>
+                    </VBox></VBox>
+                </content>
+            </Page>
+        </flex:midColumnPages>
+    </flex:FlexibleColumnLayout>
+</core:FragmentDefinition>

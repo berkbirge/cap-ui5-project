@@ -1,0 +1,29 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+    <Page id="homePage" title="{i18n>nav.home}" class="sapUiResponsiveContentPadding">
+        <content>
+            <VBox class="sapUiLargeMargin">
+                <Title text="{i18n>home.title}" level="H1" class="sapUiMediumMarginBottom"/>
+                <Text text="{i18n>home.description}" class="sapUiMediumMarginBottom"/>
+                <VBox id="tileContainer" class="sapUiMediumMarginTop" alignItems="Start">
+                    <HBox class="sapUiMediumMarginBottom home-tiles" wrap="Wrap" justifyContent="Center">
+                        <GenericTile id="tileProducts" header="{i18n>home.tile.products}" subheader="{i18n>home.tile.productsInfo}" press="onTilePress" class="sapUiTinyMargin tileWrap" frameType="OneByOne">
+                            <tileContent><TileContent><content><core:Icon src="sap-icon://product" size="2rem"/></content></TileContent></tileContent>
+                        </GenericTile>
+                        <GenericTile id="tileSuppliers" header="{i18n>home.tile.suppliers}" subheader="{i18n>home.tile.suppliersInfo}" press="onTilePress" class="sapUiTinyMargin tileWrap" frameType="OneByOne">
+                            <tileContent><TileContent><content><core:Icon src="sap-icon://employee" size="2rem"/></content></TileContent></tileContent>
+                        </GenericTile>
+                        <GenericTile id="tileCreateProduct" header="{i18n>home.tile.createProduct}" subheader="{i18n>home.tile.productsCreateInfo}" press="onTilePress" class="sapUiTinyMargin tileWrap" frameType="OneByOne">
+                            <tileContent><TileContent><content><core:Icon src="sap-icon://add-product" size="2rem"/></content></TileContent></tileContent>
+                        </GenericTile>
+                        <GenericTile id="tileCreateSupplier" header="{i18n>home.tile.createSupplier}" subheader="{i18n>home.tile.suppliersCreateInfo}" press="onTilePress" class="sapUiTinyMargin tileWrap" frameType="OneByOne">
+                            <tileContent><TileContent><content><core:Icon src="sap-icon://add-employee" size="2rem"/></content></TileContent></tileContent>
+                        </GenericTile>
+                        <GenericTile id="tileExportAll" header="{i18n>export.multi.tile}" subheader="{i18n>export.multi.sub}" press="onExportAllMultiSheet" class="sapUiTinyMargin tileWrap" frameType="OneByOne">
+                            <tileContent><TileContent><content><core:Icon src="sap-icon://excel-attachment" size="2rem"/></content></TileContent></tileContent>
+                        </GenericTile>
+                    </HBox>
+                </VBox>
+            </VBox>
+        </content>
+    </Page>
+</core:FragmentDefinition>

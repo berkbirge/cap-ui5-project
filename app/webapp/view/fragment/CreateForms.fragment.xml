@@ -1,0 +1,40 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form">
+    <Page id="createProductPage" title="{i18n>product.create.title}" showNavButton="true" navButtonPress="onFormNavBack">
+        <content><VBox class="sapUiMediumMargin"><f:SimpleForm id="productCreateForm" editable="true" layout="ResponsiveGridLayout" labelSpanXL="3" labelSpanL="3" labelSpanM="3" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="4" emptySpanL="4" emptySpanM="4" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false">
+            <f:content>
+                <Label text="{i18n>product.name}" required="true"/>
+                <Input id="productName" value="{createModel>/Name}" placeholder="{i18n>product.name.placeholder}" liveChange="onFormChange"/>
+                <Label text="{i18n>product.description}" required="true"/>
+                <TextArea id="productDescription" value="{createModel>/Description}" placeholder="{i18n>product.description.placeholder}" rows="3" liveChange="onFormChange"/>
+                <Label text="{i18n>product.category}" required="true"/>
+                <Input id="productCategory" value="{createModel>/Category}" placeholder="{i18n>product.category.placeholder}" liveChange="onFormChange"/>
+                <Label text="{i18n>product.price}" required="true"/>
+                <Input id="productPrice" value="{createModel>/Price}" type="Number" placeholder="{i18n>product.price.placeholder}" liveChange="onFormChange"/>
+                <Label text="{i18n>product.stock}" required="true"/>
+                <Input id="productStock" value="{createModel>/Stock}" type="Number" placeholder="{i18n>product.stock.placeholder}" liveChange="onFormChange"/>
+                <Label text="{i18n>product.supplier}" required="true"/>
+                <Select id="createSupplier" selectedKey="{createModel>/supplier_ID}" items="{/Suppliers}" forceSelection="false" change="onFormChange">
+                    <core:Item key="{ID}" text="{name}"/>
+                </Select>
+            </f:content>
+        </f:SimpleForm></VBox></content>
+        <footer><Toolbar><ToolbarSpacer/><Button id="productCreateClearButton" text="{i18n>common.clear}" icon="sap-icon://clear" press="onClearForm" type="Transparent" visible="false"/><Button id="productCreateSubmitButton" text="{i18n>common.submit}" icon="sap-icon://save" press="onSubmitForm" type="Emphasized" enabled="false"/></Toolbar></footer>
+    </Page>
+    <Page id="createSupplierPage" title="{i18n>supplier.create.title}" showNavButton="true" navButtonPress="onFormNavBack">
+        <content><VBox class="sapUiMediumMargin"><f:SimpleForm id="supplierCreateForm" editable="true" layout="ResponsiveGridLayout" labelSpanXL="3" labelSpanL="3" labelSpanM="3" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="4" emptySpanL="4" emptySpanM="4" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false">
+            <f:content>
+                <Label text="{i18n>supplier.name}" required="true"/>
+                <Input id="supplierName" value="{supplierCreateModel>/name}" placeholder="{i18n>supplier.name.placeholder}" liveChange="onSupplierFormChange"/>
+                <Label text="{i18n>supplier.description}" required="true"/>
+                <TextArea id="supplierDescription" value="{supplierCreateModel>/description}" placeholder="{i18n>supplier.description.placeholder}" rows="3" liveChange="onSupplierFormChange"/>
+                <Label text="{i18n>supplier.address}" required="true"/>
+                <TextArea id="supplierAddress" value="{supplierCreateModel>/address}" placeholder="{i18n>supplier.address.placeholder}" rows="2" liveChange="onSupplierFormChange"/>
+                <Label text="{i18n>supplier.email}" required="true"/>
+                <Input id="supplierEmail" value="{supplierCreateModel>/email}" type="Email" placeholder="{i18n>supplier.email.placeholder}" liveChange="onSupplierFormChange"/>
+                <Label text="{i18n>supplier.tel}" required="true"/>
+                <Input id="supplierTel" value="{supplierCreateModel>/tel}" type="Tel" placeholder="{i18n>supplier.tel.placeholder}" liveChange="onSupplierFormChange"/>
+            </f:content>
+        </f:SimpleForm></VBox></content>
+        <footer><Toolbar><ToolbarSpacer/><Button id="supplierCreateClearButton" text="{i18n>supplier.create.clear}" icon="sap-icon://clear" press="onSupplierClearForm" type="Transparent" visible="false"/><Button id="supplierCreateSubmitButton" text="{i18n>supplier.create.submit}" icon="sap-icon://save" press="onSupplierSubmitForm" type="Emphasized" enabled="false"/></Toolbar></footer>
+    </Page>
+</core:FragmentDefinition>

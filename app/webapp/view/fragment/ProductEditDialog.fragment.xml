@@ -1,0 +1,36 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form">
+    <Dialog id="productEditDialog" title="{i18n>product.edit.dialog.title}" draggable="true" resizable="true" contentWidth="480px" contentHeight="auto" class="compactEditDialog productEditDialog">
+        <content>
+            <!-- Removed unsupported properties columnsM / columnsS; SimpleForm does not define them. -->
+            <f:SimpleForm id="productEditForm" editable="true" layout="ResponsiveGridLayout" labelSpanM="3" labelSpanS="12" adjustLabelSpan="false" emptySpanM="1" emptySpanS="0">
+                <f:content>
+                    <Label text="{i18n>product.name}"/>
+                    <Input value="{productEdit>/name}" placeholder="{i18n>product.name.placeholder}"/>
+
+                    <Label text="{i18n>product.description}"/>
+                    <TextArea value="{productEdit>/description}" placeholder="{i18n>product.description.placeholder}" rows="3"/>
+
+                    <Label text="{i18n>product.category}"/>
+                    <Input value="{productEdit>/category}" placeholder="{i18n>product.category.placeholder}"/>
+
+                    <Label text="{i18n>product.price}"/>
+                    <Input value="{productEdit>/price}" type="Number" liveChange="onProductEditPriceChange" placeholder="{i18n>product.price.placeholder}"/>
+
+                    <Label text="{i18n>product.stock}"/>
+                    <Input value="{productEdit>/stock}" type="Number" liveChange="onProductEditStockChange" placeholder="{i18n>product.stock.placeholder}"/>
+
+                    <Label text="{i18n>product.supplier}"/>
+                    <Select id="productEditSupplierSelect" selectedKey="{productEdit>/supplier_ID}" items="{/Suppliers}" forceSelection="false" change="onProductEditSupplierChange">
+                        <core:Item key="{ID}" text="{name}" />
+                    </Select>
+                </f:content>
+            </f:SimpleForm>
+        </content>
+        <beginButton>
+            <Button text="{i18n>common.save}" type="Emphasized" press="onProductEditDialogSave" enabled="{= ${productEdit>/valid}}"/>
+        </beginButton>
+        <endButton>
+            <Button text="{i18n>common.cancel}" press="onProductEditDialogCancel"/>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

@@ -1,0 +1,50 @@
+<mvc:View
+    controllerName="test.controller.Main"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns:tnt="sap.tnt"
+    xmlns:l="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:flex="sap.f"
+>
+    <tnt:ToolPage
+        id="toolPage"
+        sideExpanded="true"
+    >
+        <tnt:header>
+            <tnt:ToolHeader>
+                <Button
+                    id="sideNavToggleButton"
+                    icon="sap-icon://menu2"
+                    type="Transparent"
+                    tooltip="Toggle Navigation"
+                    press="onToggleSideNav"
+                />
+                <ToolbarSpacer />
+                <Title text="{i18n>header.title}" />
+            </tnt:ToolHeader>
+        </tnt:header>
+        <tnt:sideContent>
+            <tnt:SideNavigation id="sideNavigation">
+                <tnt:NavigationList id="navigationList" selectedKey="home" itemSelect="onSideNavSelect">
+                    <tnt:NavigationListItem id="navHome" text="{i18n>nav.home}" key="home" icon="sap-icon://home"/>
+                    <tnt:NavigationListItem id="navProducts" text="{i18n>nav.products}" key="products" icon="sap-icon://product"/>
+                    <tnt:NavigationListItem id="navSuppliers" text="{i18n>nav.suppliers}" key="suppliers" icon="sap-icon://employee"/>
+                    <tnt:NavigationListItem id="navCreateProduct" text="{i18n>nav.createProduct}" key="createProduct" icon="sap-icon://add-product"/>
+                    <tnt:NavigationListItem id="navCreateSupplier" text="{i18n>nav.createSupplier}" key="createSupplier" icon="sap-icon://add-employee"/>
+                </tnt:NavigationList>
+            </tnt:SideNavigation>
+        </tnt:sideContent>
+        <tnt:mainContents>
+            <App id="mainApp">
+                <core:Fragment fragmentName="test.view.fragment.HomePage" type="XML"/>
+                <core:Fragment fragmentName="test.view.fragment.Products" type="XML"/>
+                <core:Fragment fragmentName="test.view.fragment.Suppliers" type="XML"/>
+                <core:Fragment fragmentName="test.view.fragment.CreateForms" type="XML"/>
+                <Page id="settingsPage" title="{i18n>settings.title}"><content><VBox class="sapUiLargeMargin sapUiSmallMarginTopBottom"><Title text="{i18n>settings.title}" level="H2"/><Text text="{i18n>settings.placeholder}" /></VBox></content></Page>
+            </App>
+        </tnt:mainContents>
+    </tnt:ToolPage>
+</mvc:View>

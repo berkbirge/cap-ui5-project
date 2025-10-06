@@ -1,0 +1,69 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:flex="sap.f" xmlns:f="sap.ui.layout.form">
+    <flex:FlexibleColumnLayout id="productsFlexLayout">
+        <flex:beginColumnPages>
+            <Page id="productsPage" title="{i18n>nav.products}" class="sapUiResponsiveContentPadding" showNavButton="true" navButtonPress="onFormNavBack">
+                <headerContent>
+                    <HBox class="sapUiMediumMargin">
+                        <SearchField id="searchField" width="300px" placeholder="{i18n>search.placeholder.products}" search="onSearch" liveChange="onSearch" class="sapUiSmallMarginEnd"/>
+                        <HBox class="sortBox sapUiSmallMarginBeginEnd">
+                            <Select id="sortSelect" width="140px" selectedKey="name" forceSelection="true">
+                                <core:Item key="name" text="{i18n>product.name}" />
+                                <core:Item key="description" text="{i18n>product.description}" />
+                                <core:Item key="price" text="{i18n>product.price}" />
+                                <core:Item key="stock" text="{i18n>product.stock}" />
+                            </Select>
+                            <Button id="sortButton" icon="sap-icon://sort" type="Transparent" tooltip="{i18n>common.sort}" press="onSort" class="sortTrigger"/>
+                        </HBox>
+                    </HBox>
+                </headerContent>
+                <content>
+                    <List id="productList" items="{/Products}" mode="Delete" delete="onDeleteProduct" itemPress="onProductPress" growing="true" growingThreshold="20">
+                        <items>
+                            <CustomListItem type="Active" class="productListItem">
+                                <HBox class="sapUiSmallMarginTopBottom sapUiMediumMarginBeginEnd" alignItems="Center" justifyContent="SpaceBetween" width="100%">
+                                    <HBox alignItems="Center" class="productLeftSection" wrap="NoWrap">
+                                        <core:Icon src="sap-icon://product" size="1.5rem" class="sapUiSmallMarginEnd productIcon" color="#007ACC"/>
+                                        <VBox class="productInfo">
+                                            <Text text="{name}" class="productName"/>
+                                            <Text text="{description}" class="productDescription"/>
+                                        </VBox>
+                                    </HBox>
+                                    <HBox alignItems="Center" class="productRightSection">
+                                        <ObjectNumber number="{price}" unit="{i18n>unit.currency.eur}" class="productPrice"/>
+                                        <Text text=" | " class="productSeparator"/>
+                                        <ObjectNumber number="{stock}" class="productStock"/>
+                                        <Text text="{i18n>unit.quantity.suffix}" class="productStockUnit"/>
+                                    </HBox>
+                                </HBox>
+                            </CustomListItem>
+                        </items>
+                    </List>
+                </content>
+            </Page>
+        </flex:beginColumnPages>
+        <flex:midColumnPages>
+            <Page id="productDetailPage" title="{i18n>product.detail.title}" showNavButton="true" navButtonPress="onCloseDetail">
+                <headerContent>
+                    <Button id="editButton" text="{i18n>common.edit}" icon="sap-icon://edit" press="onOpenProductEditDialog" type="Emphasized" />
+                </headerContent>
+                <content>
+                    <VBox class="sapUiMediumMargin"><f:SimpleForm id="productDetailForm" editable="false" layout="ResponsiveGridLayout" labelSpanXL="3" labelSpanL="3" labelSpanM="3" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="4" emptySpanL="4" emptySpanM="4" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false">
+                        <f:content>
+                            <Label text="{i18n>product.name}"/><Text text="{name}"/>
+                            <Label text="{i18n>product.description}"/><Text text="{description}"/>
+                            <Label text="{i18n>product.category}"/><Text text="{category}"/>
+                            <Label text="{i18n>product.price}"/>
+                            <ObjectNumber number="{price}" unit="{i18n>unit.currency.eur}"/>
+                            <Label text="{i18n>product.stock}"/>
+                            <ObjectNumber number="{stock}"/>
+                            <Label text="{i18n>product.supplier}"/>
+                            <Text text="{supplier/name}"/>
+                            <!-- Optional: hidden field to debug supplier_ID presence -->
+                            <Text text="{supplier_ID}" visible="false"/>
+                        </f:content>
+                    </f:SimpleForm></VBox>
+                </content>
+            </Page>
+        </flex:midColumnPages>
+    </flex:FlexibleColumnLayout>
+</core:FragmentDefinition>

@@ -1,0 +1,30 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form">
+    <Dialog id="supplierEditDialog" title="{i18n>supplier.edit.dialog.title}" draggable="true" resizable="true" contentWidth="520px" contentHeight="auto" class="compactEditDialog supplierEditDialog">
+        <content>
+            <f:SimpleForm id="supplierEditForm" editable="true" layout="ResponsiveGridLayout" labelSpanM="3" labelSpanS="12" adjustLabelSpan="false" emptySpanM="1" emptySpanS="0">
+                <f:content>
+                    <Label text="{i18n>supplier.name}"/>
+                    <Input value="{supplierEdit>/name}" placeholder="{i18n>supplier.name.placeholder}"/>
+
+                    <Label text="{i18n>supplier.description}"/>
+                    <TextArea value="{supplierEdit>/description}" placeholder="{i18n>supplier.description.placeholder}" rows="3"/>
+
+                    <Label text="{i18n>supplier.address}"/>
+                    <TextArea value="{supplierEdit>/address}" placeholder="{i18n>supplier.address.placeholder}" rows="2"/>
+
+                    <Label text="{i18n>supplier.email}"/>
+                    <Input value="{supplierEdit>/email}" type="Email" liveChange="onSupplierEditEmailChange" valueLiveUpdate="true" placeholder="{i18n>supplier.email.placeholder}"/>
+
+                    <Label text="{i18n>supplier.tel}"/>
+                    <Input value="{supplierEdit>/tel}" type="Tel" liveChange="onSupplierEditTelChange" valueLiveUpdate="true" placeholder="{i18n>supplier.tel.placeholder}"/>
+                </f:content>
+            </f:SimpleForm>
+        </content>
+        <beginButton>
+            <Button text="{i18n>common.save}" type="Emphasized" press="onSupplierEditDialogSave" enabled="{= ${supplierEdit>/valid}}"/>
+        </beginButton>
+        <endButton>
+            <Button text="{i18n>common.cancel}" press="onSupplierEditDialogCancel"/>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>
